@@ -5,8 +5,11 @@ import { Category } from '../interfaces/category';
 
 import { FormsModule } from '@angular/forms';//para detectar cambios
 
+import { ProductForm } from '../product-form';
+
+
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, ProductForm],  //componente
   selector: 'products-page', //la parte logica para editar.
   styleUrl: './products-page.css', 
   templateUrl: './products-page.html',//lo que se ve
@@ -17,19 +20,9 @@ import { FormsModule } from '@angular/forms';//para detectar cambios
 
 export class ProductsPage {
   
-
-
-  // Permite notificar a angular los cambios
-  #changeDetector = inject(ChangeDetectorRef);
-  filename = '';
   nextId = 1;
- 
-
-    products: Product[] = [];
-
-    //contenido prueba
-
-    /*products: Product[] = [
+  products: Product[] = [];
+/*products: Product[] = [
   {
     id: 1,
     title: 'monitor samsung',
@@ -41,29 +34,12 @@ export class ProductsPage {
 ];*/
 
 
-
-  newProduct: Product = {
-
-  category: '',
-  title: '',
-  description: '',
-  price: 0,
-  mainPhoto: ''
-
-};
-
 categories: Category[] = [
   { id: 1, name: 'electronica' },
   { id: 2, name: 'vehiculos y motor' },
   { id: 3, name: 'deportes y aficiones' },
   { id: 4, name: 'Otros' }
 ];
-
-
-
-
-
-
 
 
 
@@ -80,47 +56,9 @@ deleteProduct(product: Product): void {
 
 
 
-// Convertir la imagen seleccionada en Base64
-changeImage(fileInput: HTMLInputElement): void {
 
 
-  if (!fileInput.files || fileInput.files.length === 0) {
-    this.newProduct.mainPhoto = '';
-    return;
-  }
 
-
-  const reader: FileReader = new FileReader();
-
-  reader.readAsDataURL(fileInput.files[0]);
-
-  reader.addEventListener('loadend', () => {
-
-    this.newProduct.mainPhoto = reader.result as string;
-
-    this.#changeDetector.markForCheck();
-  });
-}
-
-// Añadir un nuevo producto
-addProduct(): void {
-
-  this.newProduct.id = this.nextId++;
-
-  this.products.push({ ...this.newProduct });
-
-  // limpia los valores del formulario
-  this.newProduct = {
-    category: '',
-    title: '',
-    description: '',
-    price: 0,
-    mainPhoto: ''
-  };
-
-  // limpia el campo de imagen
-  this.filename = '';
-}
 
 
 }//fin de la clase
