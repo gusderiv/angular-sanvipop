@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+//HIJO
+import { Component, ChangeDetectorRef, inject, input , output} from '@angular/core';
 
-import { Category } from '../interfaces/Category';
-import { Product } from '../interfaces/Product';
-import { FormsModule } from '@angular/form';
+import { Category } from '../interfaces/category';
+import { Product } from '../interfaces/product';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   imports: [FormsModule],
@@ -13,11 +14,13 @@ import { FormsModule } from '@angular/form';
 
 
 export class ProductForm {
-
-// Permite notificar a angular los cambios detectados
-  #changeDetector = inject(ChangeDetectorRef);
+  
+//  input=recibir informacion del padre -required= es obligatorio - category=que recibe un array
+  categories = input.required<Category[]>();
+  #changeDetector = inject(ChangeDetectorRef);// Permite notificar a angular los cambios detectados
+  
+  added = output<Product>();
   filename = '';
-
 
    newProduct: Product = {
 
@@ -31,9 +34,9 @@ export class ProductForm {
 
 
 //funciones 
+
 // Convertir la imagen seleccionada en Base64
 changeImage(fileInput: HTMLInputElement): void {
-
 
   if (!fileInput.files || fileInput.files.length === 0) {
     this.newProduct.mainPhoto = ''; 
@@ -47,21 +50,22 @@ changeImage(fileInput: HTMLInputElement): void {
 
   reader.addEventListener('loadend', () => {
 
-    this.newProduct.mainPhoto = reader.result as string;
+  this.newProduct.mainPhoto = reader.result as string;
 
-    this.#changeDetector.markForCheck();
+  this.#changeDetector.markForCheck();
   });
 }
 
 // Añadir un nuevo producto
 addProduct(): void {
 
-  this.newProduct.id = this.nextId++;
+  this.added.emit({ ...this.newProduct });//emit= emite un evento y en this.newproduct envia una copia del producto
 
-  this.products.push({ ...this.newProduct });
+  /*this.newProduct.id = this.nextId++;
+  this.products.push({ ...this.newProduct });*/
+ 
+  this.newProduct = {  // limpia los valores del formulario
 
-  // limpia los valores del formulario
-  this.newProduct = {
     category: '',
     title: '',
     description: '',
@@ -69,8 +73,8 @@ addProduct(): void {
     mainPhoto: ''
   };
 
-  // limpia el campo de imagen
-  this.filename = '';
+  
+  this.filename = '';// limpia el campo de imagen
 }
 
 }//

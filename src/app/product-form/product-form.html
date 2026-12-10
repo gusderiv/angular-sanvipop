@@ -45,7 +45,7 @@
 
           <option value="">Choose a category.....</option>
 
-          @for (category of categories; track category.id)
+          @for (category of categories(); track category.id)
           {
             <option [value]="category.id">{{category.name}}</option>
           }

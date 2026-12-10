@@ -1,11 +1,12 @@
-import { Component, ChangeDetectorRef, inject } from '@angular/core';
+//PADRE
+import { Component} from '@angular/core';
 
 import { Product } from '../interfaces/product'; 
 import { Category } from '../interfaces/category';
 
 import { FormsModule } from '@angular/forms';//para detectar cambios
 
-import { ProductForm } from '../product-form';
+import { ProductForm } from '../product-form/product-form';
 
 
 @Component({
@@ -19,7 +20,6 @@ import { ProductForm } from '../product-form';
 
 
 export class ProductsPage {
-  
   nextId = 1;
   products: Product[] = [];
 /*products: Product[] = [
@@ -55,7 +55,10 @@ deleteProduct(product: Product): void {
 }
 
 
-
+agregarProducto(producto: Product): void{
+producto.id = this.nextId++;
+this.products.push(producto);
+}
 
 
 

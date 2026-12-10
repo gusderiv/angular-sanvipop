@@ -1,12 +1,11 @@
 
 
+<product-form 
+[categories]="categories"
+(added)="agregarProducto($event)">
+
+</product-form>
 <!--el nombre del selector para que sea cargado. ojo no olvidar en el ts importarlo sino no lo cargara y luego agregar el componente [].-->
-<product-form></product-form>
-
-
-
-
-
 
 
 
@@ -20,8 +19,8 @@
 
 
       <img class="aspect-4/3 object-cover"
-           [src]="product.mainPhoto"
-           [alt]="product.title">
+      [src]="product.mainPhoto"
+      [alt]="product.title">
 
       <section class="p-5 flex-1 flex flex-col gap-2">
 
