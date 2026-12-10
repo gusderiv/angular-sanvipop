@@ -1,5 +1,5 @@
 //HIJO
-import { Component, ChangeDetectorRef, inject, input , output} from '@angular/core';
+import { Component, input , output, signal} from '@angular/core';
 
 import { Category } from '../interfaces/category';
 import { Product } from '../interfaces/product';
@@ -14,10 +14,13 @@ import { FormsModule } from '@angular/forms';
 
 
 export class ProductForm {
+
+
+  imagePreview = signal('');
+
   
 //  input=recibir informacion del padre -required= es obligatorio - category=que recibe un array
   categories = input.required<Category[]>();
-  #changeDetector = inject(ChangeDetectorRef);// Permite notificar a angular los cambios detectados
   
   added = output<Product>();
   filename = '';
@@ -39,7 +42,7 @@ export class ProductForm {
 changeImage(fileInput: HTMLInputElement): void {
 
   if (!fileInput.files || fileInput.files.length === 0) {
-    this.newProduct.mainPhoto = ''; 
+    this.imagePreview.set('');
     return;
   }
 
@@ -50,19 +53,17 @@ changeImage(fileInput: HTMLInputElement): void {
 
   reader.addEventListener('loadend', () => {
 
-  this.newProduct.mainPhoto = reader.result as string;
-
-  this.#changeDetector.markForCheck();
+  this.imagePreview.set(reader.result as string); //aqui lo almacena la imagen en al señal
   });
 }
 
 // Añadir un nuevo producto
 addProduct(): void {
 
+  this.newProduct.mainPhoto = this.imagePreview();
+
   this.added.emit({ ...this.newProduct });//emit= emite un evento y en this.newproduct envia una copia del producto
 
-  /*this.newProduct.id = this.nextId++;
-  this.products.push({ ...this.newProduct });*/
  
   this.newProduct = {  // limpia los valores del formulario
 
@@ -73,8 +74,8 @@ addProduct(): void {
     mainPhoto: ''
   };
 
-  
-  this.filename = '';// limpia el campo de imagen
+  this.filename = '';
+  this.imagePreview.set('');//limpia la señal
 }
 
 }//

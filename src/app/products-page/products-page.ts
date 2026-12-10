@@ -6,11 +6,12 @@ import { Category } from '../interfaces/category';
 
 import { FormsModule } from '@angular/forms';//para detectar cambios
 
+//hijos y se anexan al componente
 import { ProductForm } from '../product-form/product-form';
-
+import { ProductCard } from '../product-card/product-card';
 
 @Component({
-  imports: [FormsModule, ProductForm],  //componente
+  imports: [FormsModule, ProductForm, ProductCard],  //componente
   selector: 'products-page', //la parte logica para editar.
   styleUrl: './products-page.css', 
   templateUrl: './products-page.html',//lo que se ve
