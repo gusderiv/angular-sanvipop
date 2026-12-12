@@ -1,4 +1,4 @@
-//HIJO
+//HIJO - crea productos
 import { Component, input , output, signal} from '@angular/core';
 
 import { Category } from '../interfaces/category';
@@ -25,13 +25,13 @@ export class ProductForm {
   added = output<Product>();
   filename = '';
 
-   newProduct: Product = {
+  newProduct: Product = {
 
   category: '',
   title: '',
   description: '',
   price: 0,
-  mainPhoto: ''
+  mainPhoto: '',
 
 };
 

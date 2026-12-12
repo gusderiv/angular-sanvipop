@@ -1,5 +1,5 @@
-//PADRE
-import { Component} from '@angular/core';
+//PADRE - gestionar el listado buscar filtrar los productos
+import { Component, signal} from '@angular/core';
 
 import { Product } from '../interfaces/product'; 
 import { Category } from '../interfaces/category';
@@ -22,7 +22,12 @@ import { ProductCard } from '../product-card/product-card';
 
 export class ProductsPage {
   nextId = 1;
+  
   products: Product[] = [];
+
+  search = signal('');//señal del texto de busqueda
+
+  category = signal('0');
 /*products: Product[] = [
   {
     id: 1,

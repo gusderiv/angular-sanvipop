@@ -28,7 +28,7 @@
 
         <span class="category">{{ product().category }}</span>
 
-        <span class="price font-semibold">{{ product().price }} €</span>
+        <span class="price font-semibold">{{ product().price |  intlCurrency: 'EUR': 'en-US': 2 }} </span>
 
       </footer>
 
